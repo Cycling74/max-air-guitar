@@ -19,7 +19,7 @@ set_proxy_pos_string(proxy_data, mult_data, val){
 	// Linearly interpolated position of the proxy module between two adjacent masses
 	poke(proxy_data, (1-var_alpha)* peek(mult_data, 0, var_m1) + var_alpha * peek(mult_data, 0, var_m2), 0);
 	
-	return 0;	
+	return peek(proxy_data, 0); // signal-rate return keeps gen~ from hoisting this call out of the sample loop
 }
 
 
@@ -36,7 +36,7 @@ apply_proxy_frc_string(proxy_data, mult_data, val){
 	// reset the proxy force buffer
 	poke(proxy_data,0, 2);
 	
-	return 0;
+	return peek(proxy_data, 0); // signal-rate return keeps gen~ from hoisting this call out of the sample loop
 }
 
 
